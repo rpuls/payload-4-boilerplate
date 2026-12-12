@@ -28,13 +28,13 @@ It is the Payload 4 sibling of the [Payload 3 boilerplate](https://github.com/rp
 
 ## Version Info
 
-- **Payload CMS**: `4.0.0-beta.12` (all `@payloadcms/*` packages on the same version)
-- **Next.js**: `16.4.6`
+- **Payload CMS**: `4.0.0-beta.14` (all `@payloadcms/*` packages on the same version)
+- **Next.js**: `16.5.1`
 - **React**: `19.3.1`
 - **Node.js**: `^24.22.3 || >=26.13.1` (`.node-version` pins Node 24 for Railway)
-- **pnpm**: `10.34.9`
+- **pnpm**: `10.34.10`
 - **TypeScript**: `6.0.3`
-- **Playwright**: `1.65.1`
+- **Playwright**: `1.66.0`
 - **PostgreSQL**: 17 for local development and e2e (Docker), Railway's PostgreSQL template in production
 
 ## What's included
