@@ -24,6 +24,8 @@
 
 A pre-configured, ready-to-deploy Payload CMS 4 website builder: a backend, the new Payload 4 admin panel and a production-ready Next.js website. It is optimized for deployment on [Railway](https://railway.com?referralCode=-Yg50p) and uses PostgreSQL for both local development and production.
 
+**Run it from ChatGPT.** The site has its own MCP server, so an AI assistant can draft posts and moderate comments as a real user, signed in with that user's own account. [How it works](#connect-an-ai-agent-mcp), or [watch the video](https://youtu.be/zD3xPXQdVCc), which puts Payload 4's AI claims to the test with a Codex build and ChatGPT over MCP.
+
 It is the Payload 4 sibling of the [Payload 3 boilerplate](https://github.com/rpuls/payload-3-boilerplate). Payload 4 changes defaults, database schemas and the toolchain, so existing Payload 3 projects should stay on the Payload 3 template instead of being upgraded in place.
 
 ## Version Info
@@ -96,6 +98,8 @@ Configuration happens in [railway.json](railway.json). `pnpm start` applies comm
 See [.env.example](.env.example) for a local starting point.
 
 ## Connect an AI agent (MCP)
+
+[![Watch: I Tested Payload CMS 4's AI Claims: Codex Build + ChatGPT over MCP](https://img.youtube.com/vi/zD3xPXQdVCc/hqdefault.jpg)](https://youtu.be/zD3xPXQdVCc)
 
 The site exposes an MCP server at `https://<your-domain>/api/mcp`. Agents act with the permissions of the user they sign in as: they can draft posts and pages but cannot delete them, and they can moderate comments. Everything they change is recorded under that user's name. See [src/plugins/mcp.ts](src/plugins/mcp.ts).
 
