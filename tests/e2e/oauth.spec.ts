@@ -373,7 +373,8 @@ test('connected apps are listed in the admin and can be revoked', async () => {
   await expect(adminPage.getByText(clientName).first()).toBeVisible()
   await expect(adminPage.getByText(`acting as ${mariaName}`).first()).toBeVisible()
   await adminPage.goto('/admin')
-  await expect(adminPage.locator('#nav-connected-apps')).toBeVisible()
+  // Payload's sidebar tabs can briefly hold a second, hidden copy of the nav, so match the visible link
+  await expect(adminPage.locator('#nav-connected-apps:visible')).toBeVisible()
 
   // Editors do not get the site-wide view, only their own account
   await mariaPage.goto('/admin/connected-apps')

@@ -32,6 +32,18 @@ For Payload API details, read the skill that ships with Payload: `node_modules/p
 - Storage adapters go in the top-level `storage` array (`src/config/storage.ts`), not in `plugins`.
 - Run `corepack pnpm generate:types` and `corepack pnpm generate:importmap` after changing collections or admin components, and commit the results.
 
+## Upgrading The Payload Beta
+
+- Some betas ship a predefined data migration (`node_modules/@payloadcms/db-postgres/dist/predefinedMigrations`). Generate it with `corepack pnpm payload migrate:create --file @payloadcms/db-postgres/<name>` before the regular `migrate:create`, so it runs first and the regular migration only carries the remaining schema changes.
+- Generate migrations against a database that was migrated and seeded with the previous version (a scratch `git worktree` of the old commit and a throwaway Postgres container), never against the dev database. Then run the new migrations on that same database and compare the content through the REST API before and after: documents, `_status`, and every block and array row `id` must be unchanged.
+- `next start` takes the port from the process environment (`PORT=3100 corepack pnpm start`), not from `.env`.
+
+### Known beta.12 to beta.14 notes
+
+- beta.14 gives SQL array and block rows separate public and database IDs. `20261212_010402_row_ids` is Payload's predefined `row-ids` migration; it converts every array and block table, including the `oauth-*` ones. Public row IDs stay the same. A fork with its own schema changes should not copy it: back up, make sure the last committed snapshot matches the database, and generate its own.
+- beta.13 adds an index on `users.api_key_index` (`20261212_010411_payload_4_beta_14`).
+- The beta.14 sidebar tabs can briefly hold a second, hidden copy of the nav, so a nav link's `id` can match twice. Assert on `:visible` when a test expects one link.
+
 ## Branching And Release Rules
 
 - Never push directly to `master`.
